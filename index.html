@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Wetter-App Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d2c2a0">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => console.log('Service Worker registriert', reg))
+      .catch(err => console.log('Service Worker Fehler', err));
+  });
+}
+</script>
+
+<body>
+
+  <h1>Wetter in Mettersdorf am Saßbach</h1>
+
+  <!-- Standortwechsel -->
+  <div id="locations" class="locations"></div>
+
+  <!-- Favoriten -->
+  <div id="favorites" class="favorites"></div>
+
+  <!-- Wetterkarten -->
+  <div id="weather" class="weather"></div>
+
+  <p id="status">Lade Wetter …</p>
+
+  <script src="./script.js"></script>
+</body>
+</html>
